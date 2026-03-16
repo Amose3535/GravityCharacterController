@@ -51,6 +51,9 @@ func _ready() -> void:
 		component_name = "movement_component"
 
 func _physics_process(delta: float) -> void:
+	if debug:
+		if is_active: print("Can move")
+		else: print("I'm crippled")
 	# Movement related functions
 	_move_perpendicularly_to_gravity(delta)
 
