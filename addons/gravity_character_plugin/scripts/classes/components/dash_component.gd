@@ -34,7 +34,7 @@ var dash_direction : Vector3:
 	get:
 		if !controller && !controller.head: return Vector3.ZERO
 		if !controller.is_on_floor():
-			dash_direction = -controller.head.global_transform.basis.z if controller.head else -controller.global_transform.basis.z
+			dash_direction = -controller.head_pivot.global_transform.basis.z if controller.head_pivot else -controller.global_transform.basis.z
 		else:
 			dash_direction = -controller.global_transform.basis.z
 		return dash_direction
@@ -53,7 +53,7 @@ var slamming: bool:
 			return false
 		
 		# La direzione di mira (forward) del player
-		var look_direction: Vector3 = -controller.head.global_transform.basis.z
+		var look_direction: Vector3 = -controller.head_pivot.global_transform.basis.z
 		
 		# La direzione verso il basso (la gravità)
 		var gravity_direction: Vector3 = controller.gravity_direction

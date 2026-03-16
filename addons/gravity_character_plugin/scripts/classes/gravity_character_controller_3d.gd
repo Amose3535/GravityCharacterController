@@ -5,7 +5,9 @@ class_name GravityController3D
 
 
 @export_group("Setup")
-## The head node. Can be a pivot for the camera and other nodes, the camera itself, or really anything that should be considered a "head"
+## The head_pivot node. Can be a pivot for the camera and other nodes, the camera itself, or really anything that should be considered a "head_pivot"
+@export var head_pivot : Node3D = null
+## The actual head node. Not necessary, but when trying to fix the camera jitter it is quite helpful in combo with the head pivot (head pivot = reference, head = actual head / camera, etc)
 @export var head : Node3D = null
 ## The collision shape. Not necessary but if provided can reduce computations needed by child nodes/component nodes
 @export var collision_shape : CollisionShape3D = null
@@ -72,12 +74,12 @@ func _align_controller_with_gravity(delta: float) -> void:
 	
 	# Direzione 'forward' attuale (libera da roll/pitch indesiderati)
 	# Manteniamo la componente 'Yaw' (rotazione orizzontale) della telecamera.
-	var camera_forward_dir : Vector3 = -head.global_transform.basis.z
+	var camera_forward_dir : Vector3 = -head_pivot.global_transform.basis.z
 	
 	# Proiettiamo la direzione della telecamera sul piano del nuovo "pavimento" (Gravity-Aligned Plane)
 	var desired_forward : Vector3 = GravityController3D.project_on_plane(camera_forward_dir, up_direction).normalized()
 	
-	# Se il vettore è zero (ad esempio, se la head guarda perfettamente in basso/alto),
+	# Se il vettore è zero (ad esempio, se la head_pivot guarda perfettamente in basso/alto),
 	# usiamo il forward attuale del player per evitare un bug di 'looking_at'.
 	if desired_forward.length_squared() < 0.0001:
 		desired_forward = GravityController3D.project_on_plane(-global_transform.basis.z, up_direction).normalized()

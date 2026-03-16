@@ -32,10 +32,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _setup_gravity_hopper_raycast() -> void:
 	if !gravity_hopper_raycast: gravity_hopper_raycast = RayCast3D.new()
-	if controller.head:
+	if controller.head_pivot:
 		# Add the raycast as a child of the head and set target position
-		controller.head.add_child(gravity_hopper_raycast)
-		gravity_hopper_raycast.target_position = -controller.head.transform.basis.z * gravity_hop_range
+		controller.head_pivot.add_child(gravity_hopper_raycast)
+		gravity_hopper_raycast.target_position = -controller.head_pivot.transform.basis.z * gravity_hop_range
 	else:
 		# Add the raycast as a child of controller and set target position
 		controller.add_child(gravity_hopper_raycast)

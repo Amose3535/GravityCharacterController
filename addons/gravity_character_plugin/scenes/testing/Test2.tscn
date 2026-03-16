@@ -221,7 +221,7 @@ mesh = SubResource("BoxMesh_6l1dp")
 
 [node name="world border" type="StaticBody3D" parent="Objects"]
 script = ExtResource("4_kr1g0")
-border_distance = -100.0
+border_distance = -0.1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/world border"]
 shape = SubResource("WorldBoundaryShape3D_ubs8g")

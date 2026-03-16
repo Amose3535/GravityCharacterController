@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b1oj1tvs8wr20" path="res://addons/gravity_character_plugin/scripts/classes/gravity_character_controller_3d.gd" id="1_jqcdp"]
 [ext_resource type="Script" uid="uid://c7v4kj8ce2edy" path="res://addons/gravity_character_plugin/scripts/classes/components/gravity_hopper_component.gd" id="2_4n7h1"]
 [ext_resource type="Script" uid="uid://dumk1spdmner5" path="res://addons/gravity_character_plugin/scripts/classes/components/component_container.gd" id="2_6oeo6"]
-[ext_resource type="PackedScene" uid="uid://dlpsp7hpr3kcu" path="res://addons/gravity_character_plugin/scenes/player_scene/player_components/ui.tscn" id="2_myhax"]
+[ext_resource type="PackedScene" uid="uid://dlpsp7hpr3kcu" path="res://addons/gravity_character_plugin/scenes/player_scene/player_componetns/ui.tscn" id="2_myhax"]
 [ext_resource type="Script" uid="uid://bcmsamp4ux8r4" path="res://addons/gravity_character_plugin/scripts/classes/state_machine/components_state_machine.gd" id="2_teg1c"]
 [ext_resource type="Script" uid="uid://b4denh3wj1xmm" path="res://addons/gravity_character_plugin/scripts/classes/state_machine/states/state_player_idle.gd" id="3_hxx5n"]
 [ext_resource type="Script" uid="uid://bkqburwr7i3ua" path="res://addons/gravity_character_plugin/scripts/classes/components/rotation_component.gd" id="4_obqj8"]
@@ -14,15 +14,15 @@
 [ext_resource type="Script" uid="uid://dbwy1xcpyebf1" path="res://addons/gravity_character_plugin/scripts/classes/components/mouse_handler_component.gd" id="6_s8bxt"]
 [ext_resource type="Script" uid="uid://jlv5cnovoax8" path="res://addons/gravity_character_plugin/scripts/classes/state_machine/states/state_player_on_wall.gd" id="7_myhax"]
 [ext_resource type="Script" uid="uid://cc5ywuhm56u55" path="res://addons/gravity_character_plugin/scripts/classes/components/walk_component.gd" id="7_rikgj"]
-[ext_resource type="Script" path="res://addons/gravity_character_plugin/scripts/classes/state_machine/states/state_player_dash.gd" id="9_lnm8g"]
+[ext_resource type="Script" uid="uid://dybvvvjfhb355" path="res://addons/gravity_character_plugin/scripts/classes/state_machine/states/state_player_dash.gd" id="9_lnm8g"]
 [ext_resource type="Script" uid="uid://dlpk3ux6syknj" path="res://addons/gravity_character_plugin/scripts/classes/components/fall_dampener_component.gd" id="11_okuww"]
 [ext_resource type="Script" uid="uid://c1lcso5c0uxvq" path="res://addons/gravity_character_plugin/scripts/classes/components/wall_slide_component.gd" id="15_8iiej"]
 [ext_resource type="Script" uid="uid://dnqtylbfxr2v8" path="res://addons/gravity_character_plugin/scripts/classes/components/wall_jump_component.gd" id="17_g5f5o"]
 [ext_resource type="Script" uid="uid://c7h64nkak1vab" path="res://addons/gravity_character_plugin/scripts/classes/components/wall_stick_component.gd" id="18_osg2b"]
 [ext_resource type="Script" uid="uid://cvfxbvuty0x7e" path="res://addons/gravity_character_plugin/scripts/classes/components/health_component.gd" id="19_3a5w6"]
 [ext_resource type="Script" uid="uid://ct3vq8mkdffb5" path="res://addons/gravity_character_plugin/scripts/classes/abilities/puff.gd" id="20_2ngqp"]
-[ext_resource type="Script" path="res://addons/gravity_character_plugin/scripts/classes/components/dash_component.gd" id="22_0jq7x"]
-[ext_resource type="Script" path="res://addons/gravity_character_plugin/scripts/classes/components/abilities_component.gd" id="25_ib4kq"]
+[ext_resource type="Script" uid="uid://kw6iksxlfd4b" path="res://addons/gravity_character_plugin/scripts/classes/components/dash_component.gd" id="22_0jq7x"]
+[ext_resource type="Script" uid="uid://ca4cc4qw8y26o" path="res://addons/gravity_character_plugin/scripts/classes/components/abilities_component.gd" id="25_ib4kq"]
 [ext_resource type="Script" uid="uid://ddb67pt5rwmk4" path="res://addons/gravity_character_plugin/scripts/classes/abilities/base_ability.gd" id="26_2ngqp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4n7h1"]
@@ -40,10 +40,11 @@ wait_time = 2.0
 ability_cost = 20.0
 metadata/_custom_type_script = "uid://ct3vq8mkdffb5"
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("head", "collision_shape", "component_container", "state_machine")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("head_pivot", "head", "collision_shape", "component_container", "state_machine")]
 collision_mask = 10
 floor_constant_speed = true
 script = ExtResource("1_jqcdp")
+head_pivot = NodePath("HeadPivot")
 head = NodePath("Head")
 collision_shape = NodePath("CollisionShape3D")
 component_container = NodePath("Components")
@@ -52,12 +53,10 @@ align_speed = 6.75
 gravity = 36.0
 metadata/_custom_type_script = "uid://b1oj1tvs8wr20"
 
-[node name="UI" parent="." node_paths=PackedStringArray("parent") instance=ExtResource("2_myhax")]
+[node name="UI" parent="." instance=ExtResource("2_myhax")]
 layer = 5
-parent = NodePath("..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015106022, 0, -0.0073192716)
 shape = SubResource("CapsuleShape3D_4n7h1")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
@@ -68,15 +67,18 @@ mesh = SubResource("CapsuleMesh_jqcdp")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49999997, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
 cull_mask = 1048573
 current = true
 fov = 85.0
 
+[node name="HeadPivot" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+gizmo_extents = 0.46
+
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("controller", "initial_state")]
 script = ExtResource("2_teg1c")
-permanent_components = Array[String](["rotation_component", "gravity_hopper_component", "mouse_handler_component"])
 controller = NodePath("..")
+permanent_components = Array[String](["rotation_component", "gravity_hopper_component", "mouse_handler_component"])
 initial_state = NodePath("PlayerIdleState")
 metadata/_custom_type_script = "uid://bcmsamp4ux8r4"
 
@@ -145,8 +147,8 @@ metadata/_custom_type_script = "uid://dbwy1xcpyebf1"
 
 [node name="[P]RotationComponent" type="Node" parent="Components" node_paths=PackedStringArray("controller")]
 script = ExtResource("4_obqj8")
-mouse_sensitivity_x = 0.22
-mouse_sensitivity_y = 0.22
+mouse_sensitivity_x = 0.0033
+mouse_sensitivity_y = 0.0033
 max_vertical_angle = 87.0
 max_stilt_angle = 1.5
 stilt_speed = 16.0
