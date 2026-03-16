@@ -36,11 +36,11 @@ func _process(delta: float) -> void:
 
 func _update_states_controller() -> void:
 	if controller:
-		for player_state in get_player_states():
+		for player_state in get_component_states():
 			if !player_state.controller:
 				player_state.controller = controller
 
-func get_player_states() -> Array[ComponentState]:
+func get_component_states() -> Array[ComponentState]:
 	var states : Array[StateNode] = get_states()
 	var player_states : Array[ComponentState] = []
 	for state in states:

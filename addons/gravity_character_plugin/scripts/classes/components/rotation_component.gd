@@ -32,7 +32,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if !active: print("Rotation component isn't active. Skipping input");return
+	if !is_active: print("Rotation component isn't active. Skipping input");return
 	# Mouse rotation
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventMouseMotion:

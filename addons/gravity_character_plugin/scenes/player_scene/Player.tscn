@@ -131,7 +131,6 @@ metadata/_custom_type_script = "uid://dumk1spdmner5"
 script = ExtResource("2_4n7h1")
 changeable = true
 gravity_change_mask = 3
-active = false
 controller = NodePath("../..")
 metadata/_custom_type_script = "uid://c7v4kj8ce2edy"
 

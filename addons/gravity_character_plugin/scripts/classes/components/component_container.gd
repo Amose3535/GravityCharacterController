@@ -11,9 +11,6 @@ var controller: GravityCharacter3D = null
 # Flag che indica se il setup è corretto
 var is_setup_ok: bool = false
 
-# ==============================================================================
-# LIFECYCLE
-# ==============================================================================
 
 func _ready() -> void:
 	_check_setup_and_assign()
@@ -66,6 +63,16 @@ func get_components() -> Array[BaseComponent]:
 			ret_arr.append(child)
 	return ret_arr
 
+## API to get all currently ACTIVE components
+func get_active_components() -> Array[BaseComponent]:
+	var ret_arr: Array[BaseComponent] = []
+	var children = get_children()
+	if children.size() == 0: return []
+	for child in children:
+		if child is BaseComponent and (child as BaseComponent).is_active:
+			ret_arr.append(child)
+	return ret_arr
+
 ## API to get a component by its name if it has one
 func get_component_by_name(component_name : String) -> BaseComponent:
 	var all_components : Array[BaseComponent] = get_components()
@@ -77,7 +84,21 @@ func get_component_by_name(component_name : String) -> BaseComponent:
 		if component.name == component_name:
 			return component
 	## Final fallback
-	return get_components()[0]
+	return null
+
+
+## API to get a component by its class
+func get_component_by_class(component_class_name : String) -> BaseComponent:
+	var all_components : Array[BaseComponent] = get_components()
+	for component in all_components:
+		if component.get_class() == component_class_name:
+			return component
+	## Fallback in case no component was found earlier
+	for component in all_components:
+		if component.name == component_class_name:
+			return component
+	## Final fallback
+	return null
 
 # ==============================================================================
 # EDITOR WARNINGS
