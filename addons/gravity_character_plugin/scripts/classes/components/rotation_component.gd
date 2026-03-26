@@ -41,12 +41,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_update_strafe_tilt(delta)
+	
 	_handle_mouse_rotation(delta)
 	_interpolate_head()
 
 
-#func _physics_process(delta: float) -> void:
-	#_handle_mouse_rotation(delta)
+
 
 func _update_strafe_tilt(delta: float) -> void:
 	if !controller || !controller.head_pivot || !strafe_tilt_enabled: return

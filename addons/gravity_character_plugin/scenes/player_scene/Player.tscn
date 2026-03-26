@@ -219,6 +219,7 @@ metadata/_custom_type_script = "uid://c1lcso5c0uxvq"
 script = ExtResource("18_osg2b")
 stick_force = 4.0
 mask = 2
+max_wall_normal_angle = 87.0
 component_name = "wall_stick_component"
 controller = NodePath("../..")
 metadata/_custom_type_script = "uid://c7h64nkak1vab"

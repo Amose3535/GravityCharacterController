@@ -87,10 +87,8 @@ func _align_controller_with_gravity(delta: float) -> void:
 	# Calcola la base desiderata: guarda 'desired_forward' con 'up_direction' come 'su'
 	var target_basis : Basis = Basis.looking_at(desired_forward, up_direction)
 	
-	# 2. Interpolazione (rotazione graduale)
-	#print(global_transform.basis,global_transform.basis.slerp(target_basis, align_speed * delta))
-	
-	var target: Basis = global_transform.basis.slerp(target_basis, align_speed * delta) if !immediate_align else global_transform.basis.slerp(target_basis, 1)
+	var current_basis := global_transform.basis.orthonormalized()
+	var target: Basis = current_basis.slerp(target_basis, align_speed * delta) if !immediate_align else global_transform.basis.slerp(target_basis, 1)
 	global_transform.basis = target
 
 ## API used to wrap the gravity_direction setter with support for cooldown etc.
