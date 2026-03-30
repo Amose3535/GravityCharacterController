@@ -73,8 +73,16 @@ func _handle_mouse_rotation(delta: float) -> void:
 	mouse_rotation = Vector2.ZERO
 
 ## Internal function used to set the head's global transform to the head pivot's interpolated global transform (rotation and position)
+## Internal function used to set the head's global transform
 func _interpolate_head() -> void:
-	controller.head.global_transform = (controller.head_pivot.get_global_transform_interpolated() if use_interpolation else controller.head_pivot.global_transform)
+	# Get interpolated position
+	var interpolated_pos: Vector3 = controller.head_pivot.get_global_transform_interpolated().origin
+	# Get current rotation
+	var current_basis: Basis = controller.head_pivot.global_transform.basis
+	# Buold final transform
+	var final_transform: Transform3D = Transform3D(current_basis, interpolated_pos)
+	# Apply
+	controller.head.global_transform = final_transform
 
 func get_strafing_axis() -> float:
 	return Input.get_axis("move_right", "move_left")
